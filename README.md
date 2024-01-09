@@ -51,7 +51,7 @@ We know everyone has their own pace and workflows. What may take you an hour tod
 ## 🎹 Development
 👷 Everything should be already set up for you! We provide a cloud-based development environment using VS Code. We recommend using Chrome-based browsers, as Microsoft are still working out some issues in other browsers. If you run into any issues, please let us know, and we'll be there to help you as soon as possible.
 
-* ***Cloud-based environment with VS Code:*** here is the link to get started <a id="vscode-url" href="https://{{USERNAME}}.vscode.{{DOMAIN}}">https://{{USERNAME}}.vscode.{{DOMAIN}}</a>. Use the password <code id="vscode-password">{{PASSWORD}}</code> to login, and then wait until VSCode loads before you start working on the code.
+* ***Cloud-based environment with VS Code:*** here is the link to get started <a id="vscode-url" href="https://9fa1ff4f1bb7.vscode.prod.devex.live">https://9fa1ff4f1bb7.vscode.prod.devex.live</a>. Use the password <code id="vscode-password">83251f97e20eb710e4e762497d0f8545</code> to login, and then wait until VSCode loads before you start working on the code.
 
 * You have access to a `bash` terminal within VSCode, via the hamburger menu's Terminal item. You can run the WP CLI commands from it.
 
@@ -59,7 +59,7 @@ We know everyone has their own pace and workflows. What may take you an hour tod
 
 * When `git fetch`ing or `git push`ing via the terminal, you'll need to enter a Personal Access Token as your password for GitHub. Please [create a personal access token](https://help.github.com/en/github/authenticating-to-github/creating-a-personal-access-token-for-the-command-line) with the `repo` scope from [this settings page](https://github.com/settings/tokens/new), and keep it safe.
 
-* If you would like to the check the org chart as seen by Rusty Inc. users, here is a link to the plugin page: <a id="plugin-url" href="https://{{USERNAME}}.wp.{{DOMAIN}}/wp-admin/admin.php?page=rusty-inc-org-chart">https://{{USERNAME}}.wp.{{DOMAIN}}/wp-admin/admin.php?page=rusty-inc-org-chart</a> - Use <code id="vscode-user">{{USERNAME}}</code> as the username, and `{{PASSWORD}}` as the password.
+* If you would like to the check the org chart as seen by Rusty Inc. users, here is a link to the plugin page: <a id="plugin-url" href="https://9fa1ff4f1bb7.wp.prod.devex.live/wp-admin/admin.php?page=rusty-inc-org-chart">https://9fa1ff4f1bb7.wp.prod.devex.live/wp-admin/admin.php?page=rusty-inc-org-chart</a> - Use <code id="vscode-user">9fa1ff4f1bb7</code> as the username, and `83251f97e20eb710e4e762497d0f8545` as the password.
 
 **We intentionally don’t track anything in your VS Code environment.** We don’t track time from Automatticians, as we trust our colleagues to make the best use of their time. The code test is no different. We trust you to do what is best for you. We provide an online environment to save you time, not track it.
 
@@ -83,7 +83,7 @@ Run your WP CLI commands like this `XDEBUG_MODE=profile XDEBUG_TRIGGER=1 wp $SOM
 
 #### Web
 
-Append `XDEBUG_PROFILE` param to either GET or POST parameters. The profiler will write to the `.cachegrind` folder, and you should download the files it outputs locally, using `kcachegrind`, or`qcachegrind` to open them. The URL will be `https://{{USERNAME}}.wp.{{DOMAIN}}/wp-content/plugins/rusty-inc-org-chart/.cachegrind/<file>`
+Append `XDEBUG_PROFILE` param to either GET or POST parameters. The profiler will write to the `.cachegrind` folder, and you should download the files it outputs locally, using `kcachegrind`, or`qcachegrind` to open them. The URL will be `https://9fa1ff4f1bb7.wp.prod.devex.live/wp-content/plugins/rusty-inc-org-chart/.cachegrind/<file>`
 
 ### 🦺 Running tests
 
