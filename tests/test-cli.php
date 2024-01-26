@@ -28,10 +28,6 @@ class Rusty_Inc_Org_Chart_CLI_Test extends WP_UnitTestCase {
 	}
 
 	public function test_sync_method_works_when_local_list_equals_remote() {
-		/**
-		 * Example code using https://developer.wordpress.org/reference/hooks/pre_http_request
-		 * to get a fake response from an HTTP request.
-		 */
 		add_filter(
 			'pre_http_request',
 			function ( $false, $args, $url ) {
@@ -41,30 +37,99 @@ class Rusty_Inc_Org_Chart_CLI_Test extends WP_UnitTestCase {
 					),
 					'cookies'  => array(),
 					'filename' => null,
-					// HTTP status code
 					'response' => array( 'code' => 200 ),
 					'success'  => 1,
-					// returning our default names here, rather than whatever the remote API would respond with
 					'body'     => json_encode( array_column( Rusty_Inc_Org_Chart_DB::DEFAULT_NAMES, 'name' ) ),
 				);
 			},
 			10,
 			3
 		);
-		/*
-		 * It's OK to use DB calls within `WP_UnitTestCase`, no need to mock these
-		 * as they're executed in a test dummy environment, using bin/install-wp-tests.sh.
-		 *
-		 * @see https://make.wordpress.org/cli/handbook/misc/plugin-unit-tests/
-		 */
+
 		$this->cli->sync( null, null );
 
 		$names = $this->rusty_factory->get_objects();
 
-		$this->assertNotEmpty( $names, 'Sync method did not insert anything in the database.' );
-		/**
-		 * This test is just here to give you a few pointers on WordPress testing.
-		 */
-		$this->assertEquals( array_column( $names, 'name' ), array_column( Rusty_Inc_Org_Chart_DB::DEFAULT_NAMES, 'name' ), 'The entries in the database changed, but the remote was the same as the local list.' );
+		$this->assertEquals(
+			array_column( $names, 'name' ),
+			array_column( Rusty_Inc_Org_Chart_DB::DEFAULT_NAMES, 'name' ),
+			'The entries in the database changed, but the remote was the same as the local list.'
+		);
+	}
+
+	public function test_sync_method_works_when_remote_names_removed() {
+		add_filter(
+			'pre_http_request',
+			function ( $false, $args, $url ) {
+				return array(
+					'headers'  => array(
+						'Content-Type' => 'application/json',
+					),
+					'cookies'  => array(),
+					'filename' => null,
+					'response' => array( 'code' => 200 ),
+					'success'  => 1,
+					'body'     => '[]',
+				);
+			},
+			10,
+			3
+		);
+
+		$this->cli->sync( null, null );
+
+		$names = $this->rusty_factory->get_objects();
+
+		// Local names not in use should have been removed
+		$this->assertEquals(
+			array_column( $names, 'name' ),
+			array( 'Rusty Corp.', 'Food', 'Canine Therapy', 'Massages', 'Games' ),
+			'Local names did not sync correctly with remote names'
+		);
+
+		// The rest should have been marked as outdated
+		foreach ( array_column( $names, 'outdated_at' ) as $item ) {
+			$this->assertNotNull( $item, 'Local name did not get marked outdated' );
+		}
+
+		// Sync again
+		$this->cli->sync( null, null );
+
+		// Outdated should only ever get set once
+		$this->assertEquals(
+			array_column( $this->rusty_factory->get_objects(), 'outdated_at' ),
+			array_column( $names, 'outdated_at' ),
+			'Items marked as outdated more than once'
+		);
+	}
+
+	public function test_sync_method_works_when_remote_names_added() {
+		add_filter(
+			'pre_http_request',
+			function ( $false, $args, $url ) {
+				return array(
+					'headers'  => array(
+						'Content-Type' => 'application/json',
+					),
+					'cookies'  => array(),
+					'filename' => null,
+					'response' => array( 'code' => 200 ),
+					'success'  => 1,
+					'body'     => '[ "Ben’s Besties" ]',
+				);
+			},
+			10,
+			3
+		);
+
+		$this->cli->sync( null, null );
+
+		$names = $this->rusty_factory->get_objects();
+
+		$this->assertContains(
+			'Ben’s Besties',
+			array_column( $names, 'name' ),
+			'Remote name was not added'
+		);
 	}
 }

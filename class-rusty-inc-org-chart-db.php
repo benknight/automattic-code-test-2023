@@ -207,17 +207,15 @@ class Rusty_Inc_Org_Chart_DB {
 	}
 
 	/**
-	 * Insert a name in the database.
+	 * Update a name in the database.
 	 *
 	 * @param int    $id   ID of the record to update.
-	 * @param string $name New name.
+	 * @param string $data Name fields.
 	 *
 	 * @return (int|false) The number of rows inserted, or false on error.
 	 */
-	public function update_name( $id, $name ) {
-		$data  = array( 'name' => $name );
+	public function update_name( $id, $data ) {
 		$where = array( 'id' => $id );
-
 		return $this->db->update( $this->names_table, $data, $where );
 	}
 }

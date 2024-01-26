@@ -40,7 +40,7 @@ class Rusty_Inc_Org_Chart_Plugin_Test extends WP_UnitTestCase {
 		$this->plugin->rusty_db->db->insert( $this->plugin->rusty_db->tree_table, $tree_row );
 
 		$this->plugin->scripts_in_footer();
-		$tree_json_prefix = '{"name_id":1,"emoji":"\ud83d\udc6a","parent_id":null,"id":1,"name":"Baba","outdated_at":null,"children"';
+		$tree_json_prefix = '{"name_id":1,"emoji":"\ud83d\udc6a","parent_id":null,"referer":null,"id":1,"name":"Baba","outdated_at":null,"children"';
 		$this->expectOutputContains( $tree_json_prefix );
 	}
 
