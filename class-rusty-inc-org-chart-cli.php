@@ -14,14 +14,6 @@ class Rusty_Inc_Org_Chart_CLI {
 	public function sync( $args, $assoc_args ) {
 		global $wpdb;
 
-		// Get local data
-		$rusty_db    = new Rusty_Inc_Org_Chart_DB( $wpdb );
-		$tree        = $rusty_db->get_tree();
-		$local_names = $rusty_db->get_names();
-
-		// Initialize counts
-		$outdated_count = 0;
-
 		// Fetch data from API
 		$result = $this->fetch_remote_names();
 
@@ -31,6 +23,14 @@ class Rusty_Inc_Org_Chart_CLI {
 		}
 
 		WP_CLI::log( sprintf( '%s names fetched from server', count( $result ) ) );
+
+		// Get local data
+		$rusty_db    = new Rusty_Inc_Org_Chart_DB( $wpdb );
+		$tree        = $rusty_db->get_tree();
+		$local_names = $rusty_db->get_names();
+
+		// Initialize counts
+		$outdated_count = 0;
 
 		// Create a hash list of remote names for more performant existence checking
 		$remote_names  = array_flip( $result );
