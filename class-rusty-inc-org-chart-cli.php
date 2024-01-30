@@ -133,12 +133,12 @@ class Rusty_Inc_Org_Chart_CLI {
 			}
 
 			$response_code = wp_remote_retrieve_response_code( $response );
+			$headers       = wp_remote_retrieve_headers( $response );
 			$body          = wp_remote_retrieve_body( $response );
 			$names         = json_decode( $body, true );
 
 			// Handle rate limit response
 			if ( 429 === $response_code ) {
-				$headers    = wp_remote_retrieve_headers( $response );
 				$reset_time = isset( $headers['x-ratelimit-reset'] ) ? intval( $headers['x-ratelimit-reset'] ) : 5;
 
 				// Set a transient to block further requests
@@ -163,7 +163,6 @@ class Rusty_Inc_Org_Chart_CLI {
 			$all_names = array_unique( array_merge( $all_names, $filtered_names ) );
 
 			// Check for 'next' page in the Link header
-			$headers     = wp_remote_retrieve_headers( $response );
 			$link_header = isset( $headers['link'] ) ? $headers['link'] : '';
 
 			$url = '';
